@@ -1,4 +1,4 @@
-# AI/ML + EDW/BI Integration  
+# AI/ML + EDW/BI Harmonization
 *A Practical Framework for Scalable, Trustworthy, and Right-Sized Intelligence*
 
 ---
