@@ -11,7 +11,7 @@ Each layer includes common tools for ingestion, storage, transformation, orchest
 
 ---
 
-## 🔧 Data Stack Component Comparison
+## Data Stack Component Comparison
 
 | Layer                         | On-Prem / Open Source         | AWS                                 | GCP                                 | Azure                                |
 |------------------------------|-------------------------------|--------------------------------------|--------------------------------------|---------------------------------------|
@@ -35,7 +35,7 @@ Each layer includes common tools for ingestion, storage, transformation, orchest
 
 ---
 
-## 🧠 Governance Tooling Highlights
+## Governance Tooling Highlights
 
 | Governance Area      | AWS                         | GCP                          | Azure                          | Open Source / Hybrid              |
 |----------------------|-----------------------------|------------------------------|--------------------------------|-----------------------------------|
@@ -47,7 +47,7 @@ Each layer includes common tools for ingestion, storage, transformation, orchest
 
 ---
 
-## 📦 Common Use Case Mappings
+## Common Use Case Mappings
 
 | Use Case                              | Preferred Stack Example                                |
 |---------------------------------------|--------------------------------------------------------|
@@ -70,7 +70,7 @@ Each layer includes common tools for ingestion, storage, transformation, orchest
 
 ---
 
-## 📚 References
+## References
 
 - [https://www.getdbt.com](https://www.getdbt.com) – dbt transformation framework  
 - [https://openmetadata.io](https://openmetadata.io) – Open-source metadata and governance  
