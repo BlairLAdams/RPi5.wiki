@@ -1,45 +1,59 @@
 # Raspberry Pi 5 Bare-Metal Analytics Platform
 
-This project is a low-cost, bare-metal analytics experiment developed on a Raspberry Pi 5 using a minimal, headless Raspberry Pi OS Lite image. Inspired by the spirit of Maker Faire, the platform is designed for exploratory learning, rapid iteration, and modular development in the field of data engineering and analytics. It leverages Python, Bash, and Git to automate setup, enforce version control, and enable repeatable infrastructure-as-code practices.
+This project is a low-cost, modular analytics platform developed on a Raspberry Pi 5 running Raspberry Pi OS Lite in a headless configuration. It is inspired by the spirit of Maker Faire and intended as a learning-oriented, fully open-source experiment in hands-on data engineering. The system design emphasizes simplicity, observability, and reproducibility, while promoting best practices in infrastructure automation and modern data stack tooling.
 
-The project emphasizes prompt engineering and generative AI (GenAI) tools to enhance productivity, particularly in the context of quality assurance, orchestration, and metadata-driven development. Each software component is introduced deliberately to support a lightweight, transparent, and modular data analytics environment, suitable for individual researchers, educators, and makers.
+## Purpose and Philosophy
 
-## Stack Overview
+The project demonstrates how a complete analytics stack can be constructed using open-source software and infrastructure-as-code (IaC) principles for approximately $200 in total hardware cost. By combining lightweight services and declarative setup scripts, the platform allows researchers, educators, and technologists to iterate quickly, deploy repeatably, and learn actively in constrained environments.
 
-- **PostgreSQL**: Serves as the system's primary OLTP database, acting as both the data ingestion layer and a backend for analytical modeling. Raw datasets are ingested and stored in normalized form within bronze tables.
+It leverages generative AI (GenAI) tools to accelerate development and emphasizes prompt engineering and quality assurance testing as key capabilities for modern data workflows.
 
-- **dbt (Data Build Tool)**: Enables SQL-based transformation of raw data into structured, analytical models using a medallion architecture. It is used to materialize silver (modeled) tables within PostgreSQL from raw bronze sources.
+## Core Software Stack
 
-- **Dagster**: Provides orchestration and scheduling of data pipelines. It coordinates ETL steps, triggers dbt models, and ensures consistent pipeline execution across system restarts.
-
-- **Metabase**: A user-friendly, open-source analytics and dashboarding tool connected to the PostgreSQL silver layer. It allows end-users to build charts and dashboards on curated data models without writing code.
-
-- **Grafana**: Used for monitoring system health and resource usage, particularly through metrics exposed by Node Exporter and Prometheus.
-
-- **Prometheus**: Collects and stores time-series data related to system metrics. It supports alerting, introspection, and real-time observability of the underlying hardware and services.
-
-- **Node Exporter**: Gathers and exposes hardware-level and OS metrics from the Raspberry Pi for Prometheus ingestion.
-
-## Architectural Approach
-
-This platform follows a **medallion architecture**, a layered pattern commonly used in modern data engineering to organize datasets by their level of transformation:
-
-- **Bronze Layer**: Raw data ingested directly from source files or APIs into PostgreSQL. Minimal validation or enrichment is applied at this stage to preserve original fidelity.
+- **PostgreSQL**: Relational database engine serving as the system's OLTP backend. Used to persist raw and transformed data across schema layers.
   
-- **Silver Layer**: Transformed and cleaned data models created using dbt. These tables are structured to support analytics use cases and often represent enriched business logic or standardized schemas.
+- **dbt (Data Build Tool)**: SQL-based transformation engine that materializes the silver analytical layer from bronze raw tables. Supports testing, documentation, and lineage tracking.
 
-- **(Future Gold Layer)**: Not implemented in this iteration, but would include aggregated summaries, metrics, or high-value analytics products ready for end-user consumption.
+- **Dagster**: A Python-native orchestration framework that defines, schedules, and monitors ETL pipelines. Coordinates dbt jobs and ensures reproducible data workflows.
 
-## Schema Design
+- **Metabase**: Web-based visualization and dashboarding tool that connects to the PostgreSQL silver schema. Allows end-users to explore data without writing code.
 
-The platform distinguishes between **OLTP** and **OLAP** schemas within the same PostgreSQL instance:
+- **Grafana**: Metrics dashboarding tool used to visualize system health and performance statistics.
 
-- **OLTP (Online Transaction Processing)**: Supports row-level inserts and transactional workloads (e.g., data logging, ingestion, API writes). This includes all bronze-layer tables.
+- **Prometheus**: Time-series data engine that scrapes system metrics from the Pi and services for monitoring and alerting.
 
-- **OLAP (Online Analytical Processing)**: Supports read-optimized, columnar-style analytical queries. The silver layer is structured for join efficiency, descriptive statistics, and dashboard responsiveness.
+- **Node Exporter**: Exposes Linux system metrics (CPU, memory, disk, network) to Prometheus via HTTP.
 
-This separation of concerns ensures the platform remains performant, traceable, and maintainable, even under resource-constrained hardware.
+## Architectural Pattern: Medallion Layering
 
-## Intended Use
+The system follows a **medallion architecture**:
 
-This project is an educational and experimental framework for data engineers, civic technologists, and systems tinkerers interested in low-cost, on-premise analytics. Its modular design encourages hands-on learning with database modeling, orchestration, metrics visualization, and GenAI-supported development workflows—all on a $35–$60 compute platform.
+- **Bronze Layer**: Raw ingested data, often as-is from files or APIs. Stored in normalized form for traceability and auditability.
+- **Silver Layer**: Cleaned, joined, and validated data models. Suitable for reporting and exploration. Created using dbt.
+- *(Optional Gold Layer)*: High-value aggregated views or business-critical dashboards (not implemented in the current version).
+
+## Schema Design: OLTP and OLAP
+
+- **OLTP (Online Transaction Processing)**: Fast, write-optimized PostgreSQL tables supporting ingestion and logging. Represented by the bronze schema.
+- **OLAP (Online Analytical Processing)**: Read-optimized tables designed for analytical queries, slicing, and aggregation. Represented by the silver schema.
+
+This separation supports efficient data flows while preserving lineage and reproducibility.
+
+## Development Practices
+
+- **Infrastructure as Code**: All services are installed and configured through modular, version-controlled Bash scripts located in `~/scr`. This approach supports repeatable system provisioning and reduces manual configuration errors.
+  
+- **Open-Source Only**: All core components are freely available and widely used in production environments. This ensures transparency, extensibility, and long-term viability.
+
+- **Version Control**: Git is used to track all scripts, configuration files, and custom assets. The local repository is restricted to the `~/scr` directory to streamline backups and maintain clean system boundaries.
+
+## Use Cases
+
+This platform is suited for:
+
+- Hands-on learning in modern data engineering
+- Prototyping and testing pipeline orchestration
+- Teaching open-source analytics stack design
+- Exploring GenAI-supported development workflows
+
+Its minimalist hardware footprint and educational emphasis make it ideal for STEM classrooms, bootcamps, independent learners, and civic technologists.
