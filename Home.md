@@ -1,4 +1,4 @@
-# Raspberry Pi 5 Headless Open Source Analytics Platform
+# Raspberry Pi 5 Bare-Metal Analytics Platform
 
 This project is a low-cost, modular analytics platform developed on a Raspberry Pi 5 running Raspberry Pi OS Lite in a headless configuration. It is inspired by the spirit of Maker Faire and intended as a learning-oriented, fully open-source experiment in hands-on data engineering. The system design emphasizes simplicity, observability, and reproducibility, while promoting best practices in infrastructure automation and modern data stack tooling.
 
@@ -23,6 +23,12 @@ It leverages generative AI (GenAI) tools to accelerate development and emphasize
 - **Prometheus**: Time-series data engine that scrapes system metrics from the Pi and services for monitoring and alerting.
 
 - **Node Exporter**: Exposes Linux system metrics (CPU, memory, disk, network) to Prometheus via HTTP.
+
+## Development Environment
+
+- **Git**: All scripts, configuration files, and project assets are tracked using Git. The repository is limited to the `~/scr` directory on the Raspberry Pi to maintain clean system separation and simplify versioning and recovery.
+
+- **Visual Studio Code (VS Code)**: Used as the client-side integrated development environment (IDE). Developers interact with the Raspberry Pi over SSH using VS Code’s Remote Development extension, enabling script authoring, configuration editing, and live system debugging from a laptop or desktop.
 
 ## Architectural Pattern: Medallion Layering
 
