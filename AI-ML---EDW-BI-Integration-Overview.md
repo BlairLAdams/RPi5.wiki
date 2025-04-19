@@ -1,4 +1,4 @@
-# AI/ML + EDW/BI Integration: Overview and Executive Guide
+# AI/ML + EDW/BI Integration Overview
 
 ## Executive Summary
 Artificial Intelligence (AI) and Machine Learning (ML) thrive when powered by clean, reliable, and well-understood data.
