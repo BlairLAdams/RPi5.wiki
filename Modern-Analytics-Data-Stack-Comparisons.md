@@ -59,7 +59,7 @@ Each layer includes common tools for ingestion, storage, transformation, orchest
 
 ---
 
-## 🔍 Observability and Data Quality Tools
+## Observability and Data Quality Tools
 
 | Category              | Examples                                                  |
 |-----------------------|-----------------------------------------------------------|
