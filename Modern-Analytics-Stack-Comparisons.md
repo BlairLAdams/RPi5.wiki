@@ -1,4 +1,4 @@
-# Modern Analytics Data Stack Comparisons
+# Modern Analytics Stack Comparisons
 
 This document compares the key components of the modern analytics data stack across four deployment ecosystems:
 
