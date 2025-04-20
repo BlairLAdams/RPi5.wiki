@@ -5,7 +5,7 @@
 
 ## Project Description
 
-This project implements a modular, low-cost data analytics and observability stack on a Raspberry Pi 5 running Pi OS Lite. It serves as a demonstration platform for edge analytics, monitoring, and data governance. The stack is designed to reflect real-world architecture patterns, including OLTP and OLAP data layers, and supports both batch and real-time analytics and **system monitoring**.
+This project implements a modular, low-cost data analytics and observability stack on a Raspberry Pi 5 running Pi OS Lite (Bookworm). It serves as a demonstration platform for edge analytics, monitoring, and data governance. The stack is designed to reflect real-world architecture patterns, including OLTP and OLAP data layers, and supports both batch and real-time analytics and **system monitoring**.
 
 The stack prioritizes:
 - Open-source tools
