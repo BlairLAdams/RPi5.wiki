@@ -22,7 +22,7 @@ This design pattern promotes:
 
 - The **Bronze** layer ingests data via EL tools, typically into a PostgreSQL or cloud data lake.
 - The **Silver** layer is created using transformation tools like dbt, Dagster, or Apache Spark.
-- The **Gold** layer supports BI tools such as Metabase, Superset, or Power BI, optimized for read-heavy queries and aggregation.
+- The **Gold** layer supports BI tools such as Metabase, Grafana, or Power BI, optimized for read-heavy queries and aggregation.
 
 Each layer is version-controlled and validated via quality assurance processes such as data profiling, assertions, and row-count checks.
 
@@ -39,10 +39,3 @@ Each layer is version-controlled and validated via quality assurance processes s
 - **OLTP (Online Transaction Processing)**: Used in Bronze for real-time ingestion.
 - **OLAP (Online Analytical Processing)**: Used in Silver and Gold for analytics.
 - **Data Contracts**: Optional metadata agreements that govern schemas and expectations between layers.
-
-## Total Cost
-
-This architecture can be implemented with open source tools and a Raspberry Pi 5 or equivalent ARM device for under **$200**, including storage, networking, and processing resources.
-
-## Tags
-`#data-engineering` `#medallion-architecture` `#postgresql` `#dbt` `#dagster` `#opensource` `#oltp` `#olap`
