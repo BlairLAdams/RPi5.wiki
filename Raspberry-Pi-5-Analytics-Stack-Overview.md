@@ -11,11 +11,10 @@ The stack prioritizes:
 - Open-source tools
 - Infrastructure as code
 - Git-based configuration management
+- Secure service access via reverse proxy
 - Data pipeline governance and reproducibility
 - Real-time observability of system health and resource usage
 - Edge deployment realism
-
-Total hardware cost: **~$200**
 
 ---
 
@@ -109,6 +108,14 @@ Total hardware cost: **~$200**
 
 ---
 
+### 12. NGINX
+
+- **What:** Lightweight, high-performance reverse proxy and web server.
+- **Why:** Enables secure, unified access to local services (e.g., Grafana, Metabase, Dagster) via HTTP(s), with optional authentication and TLS.
+- **How:** Configured to proxy traffic to internal ports (e.g., `localhost:3000`, `:3300`) and serve public-facing dashboards under named virtual hosts or port aliases.
+
+---
+
 ## Architecture Summary
 
 ```plaintext
@@ -123,5 +130,7 @@ Total hardware cost: **~$200**
 [ Dagster Pipelines ]
         ↓
 [ Real-Time Monitoring: Node Exporter → Prometheus → Grafana ]
+        ↓
+[ Secure Access via NGINX Reverse Proxy ]
         ↓
 [ Developer Workflow: Git + VS Code over SSH ]
