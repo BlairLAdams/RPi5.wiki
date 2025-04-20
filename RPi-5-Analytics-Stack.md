@@ -1,4 +1,4 @@
-# Raspberry Pi 5 Analytics Stack Overview  
+# RPi 5 Analytics Stack  
 ## Thin Client, Fat Server Architecture with Governance
 
 ---
