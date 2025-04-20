@@ -1,4 +1,4 @@
-# Data Engineer Advanced Skills Guide
+# Data Engineer Advanced Skills
 
 A comprehensive, tagged guide with concept explanations for developing advanced skills in data engineering.
 
