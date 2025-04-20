@@ -24,7 +24,7 @@ The stack prioritizes:
 
 - **What:** A minimal Debian-based Linux OS optimized for Raspberry Pi.
 - **Why:** Lightweight, headless, and ideal for small-form-factor automation and monitoring tasks.
-- **How:** Flashed to microSD or SSD; all services run on ARM64 architecture. SSH is used for remote access.
+- **How:** Flashed to microSD; all services run on ARM64 architecture. SSH is used for remote access.
 
 ---
 
