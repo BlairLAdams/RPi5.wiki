@@ -3,120 +3,51 @@
 
 ---
 
-## Project Description
+This project showcases a **modular, low-cost data analytics and observability stack** deployed on a **Raspberry Pi 5** running **Pi OS Lite (Bookworm)**. Designed to reflect practical architecture patterns, it demonstrates **edge analytics with governance** using open-source tooling and infrastructure-as-code. The stack supports **OLTP and OLAP workloads** across both batch and real-time flows, with full visibility into system health, performance, and data lineage.
 
-This project implements a modular, low-cost data analytics and observability stack on a Raspberry Pi 5 running Pi OS Lite (Bookworm). It serves as a demonstration platform for edge analytics, monitoring, and data governance. The stack is designed to reflect real-world architecture patterns, including OLTP and OLAP data layers, and supports both batch and real-time analytics and **system monitoring**.
-
-The stack prioritizes:
-- Open-source tools
-- Infrastructure as code
-- Git-based configuration management
-- Secure service access via reverse proxy
-- Data pipeline governance and reproducibility
-- Real-time observability of system health and resource usage
-- Edge deployment realism
+Maintained by a single developer via SSH, the system is a reproducible template for simulating enterprise-grade practices on constrained hardware.
 
 ---
 
-## Core Stack Components
+**Raspberry Pi OS Lite**  
+A minimal Debian-based distribution selected for its headless, lightweight footprint. It is flashed to a microSD card and accessed via SSH to emulate edge deployment conditions.
 
-### 1. Raspberry Pi OS Lite
+**Git**  
+All scripts, configurations, and dashboards are tracked in a Git repository. SSH keys manage secure access, enabling rollback, collaboration, and infrastructure versioning.
 
-- **What:** A minimal Debian-based Linux OS optimized for Raspberry Pi.
-- **Why:** Lightweight, headless, and ideal for small-form-factor automation and monitoring tasks.
-- **How:** Flashed to microSD; all services run on ARM64 architecture. SSH is used for remote access.
+**Visual Studio Code (Remote)**  
+Remote SSH integration with VS Code allows the developer to manage the Pi from a desktop environment. This supports inline Git usage, terminal access, and Python development directly on the target system.
 
----
+**PostgreSQL**  
+Serves as the **OLTP data store** for sensor readings, reference tables, and structured logs. Its schema follows the **medallion architecture** (bronze and silver), enabling clear data lineage and progressive refinement.
 
-### 2. Git
+**Python**  
+Used throughout for **ETL scripting**, orchestration, and integration. A dedicated virtual environment (`~/scr/venv`) contains core libraries like `polars`, `sqlalchemy`, and `pint`.
 
-- **What:** Version control for scripts, configs, and documentation.
-- **Why:** Ensures reproducibility, collaboration, and safe rollback of changes.
-- **How:** Scripts and dashboards are tracked in a local Git repo and pushed to GitHub. SSH keys are used for access.
+**Node Exporter**  
+Lightweight exporter that exposes live Linux system metrics (CPU, RAM, disk, network) on port `:9100`. It is the first link in the real-time observability chain.
 
----
+**Prometheus**  
+Pulls metrics from Node Exporter on a scheduled interval. Stores time-series data used for dashboard visualizations and potential alerting.
 
-### 3. Visual Studio Code (VS Code)
+**Grafana**  
+Provides the **visualization layer** for operational metrics. Dashboards track system health and performance using Prometheus data. Layouts and configurations are stored in Git.
 
-- **What:** Remote-first Integrated Development Environment (IDE).
-- **Why:** Provides efficient remote file editing, Git operations, terminal access, and Python development from a desktop machine.
-- **How:** Uses the Remote SSH extension to connect to the Pi. Authentication is handled with SSH keys. Git, Python virtual environments, and terminal sessions are fully integrated.
+**Metabase**  
+Acts as a **lightweight BI layer** over PostgreSQL’s silver tables. Offers drag-and-drop charting, filtering, and dashboarding capabilities without requiring code—ideal for OLAP exploration.
 
----
+**dbt (data build tool)**  
+Manages **SQL-based data transformations**, converting bronze data into tested, normalized silver views. All transformation models are stored in `~/scr/06_dbt`.
 
-### 4. PostgreSQL
+**Dagster**  
+Handles **data orchestration**, asset scheduling, and pipeline observability. Operates via a local webserver on port `3300` and executes ETL pipelines from CSV to PostgreSQL using Python-defined assets.
 
-- **What:** The primary OLTP database for structured data storage.
-- **Why:** Reliable, SQL-compliant, open-source RDBMS for ingesting sensor data, measurements, and reference tables.
-- **How:** Installed via package manager; schemas follow medallion architecture (bronze, silver).
-
----
-
-### 5. Python
-
-- **What:** Primary scripting language for ETL, orchestration, and monitoring.
-- **Why:** Flexible, well-supported, and integrates with all components.
-- **How:** Python virtual environment lives in `~/scr/venv`; libraries include `polars`, `sqlalchemy`, `psycopg2`, and `pint`.
+**NGINX**  
+Provides a secure reverse proxy for accessing internal services (Grafana, Metabase, Dagster). Supports TLS encryption and optional authentication to simulate real-world access patterns and security posture.
 
 ---
 
-### 6. Node Exporter
-
-- **What:** Lightweight system metrics exporter for Linux nodes.
-- **Why:** Enables real-time system monitoring (CPU, memory, disk, network) for the Pi.
-- **How:** Exposes metrics at `:9100/metrics`; scraped by Prometheus.
-
----
-
-### 7. Prometheus
-
-- **What:** Time-series database for collecting and querying real-time metrics.
-- **Why:** Captures system performance data and enables alerting and visualization.
-- **How:** Pulls metrics from Node Exporter and stores them for Grafana dashboards and potential alerts.
-
----
-
-### 8. Grafana
-
-- **What:** Visualization layer for time-series and operational data.
-- **Why:** Enables real-time dashboards for system health and resource usage.
-- **How:** Dashboards load metrics from Prometheus. JSON layouts and INI configs are stored in Git.
-
----
-
-### 9. Metabase
-
-- **What:** Lightweight BI and data exploration tool.
-- **Why:** Provides query, filter, and chart interfaces for PostgreSQL (silver-layer) analytics.
-- **How:** Connects to PostgreSQL via JDBC; dashboards reflect refined OLAP-style views.
-
----
-
-### 10. dbt (data build tool)
-
-- **What:** SQL-based modeling layer for transforming bronze data into analytic silver views.
-- **Why:** Enables declarative, versioned transformations with full lineage and test support.
-- **How:** Models and macros are stored in `~/scr/06_dbt`; runs on the PostgreSQL backend.
-
----
-
-### 11. Dagster
-
-- **What:** Python-based orchestrator for managing data pipelines.
-- **Why:** Provides data asset definitions, scheduling, observability, and modular pipeline control.
-- **How:** Dagster project lives in `~/scr/07_dagster`; runs via webserver on port 3300; orchestrates ETL from CSV to PostgreSQL.
-
----
-
-### 12. NGINX
-
-- **What:** Lightweight, high-performance reverse proxy and web server.
-- **Why:** Enables secure, unified access to local services (e.g., Grafana, Metabase, Dagster) via HTTP(s), with optional authentication and TLS.
-- **How:** Configured to proxy traffic to internal ports (e.g., `localhost:3000`, `:3300`) and serve public-facing dashboards under named virtual hosts or port aliases.
-
----
-
-## Architecture Summary
+### Architecture Overview
 
 ```plaintext
 [ CSV / Sensor Data ]
