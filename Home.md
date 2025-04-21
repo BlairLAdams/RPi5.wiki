@@ -4,7 +4,7 @@ This project is a low-cost, modular analytics platform developed on a Raspberry 
 
 ## Purpose and Philosophy
 
-The project demonstrates how a complete analytics stack can be constructed using open-source software and infrastructure-as-code (IaC) principles for approximately $200 in total hardware cost. By combining lightweight services and declarative setup scripts, the platform allows researchers, educators, and technologists to iterate quickly, deploy repeatably, and learn actively in constrained environments.
+The project demonstrates how a complete analytics stack can be constructed using open-source software and infrastructure-as-code (IaC) principles for approximately $200 in total hardware cost. By combining lightweight services, declarative setup scripts and Python, the platform allows researchers, educators, and technologists to iterate quickly, deploy repeatably, and learn actively in constrained environments.
 
 It leverages generative AI (GenAI) tools to accelerate development and emphasizes prompt engineering and quality assurance testing as key capabilities for modern data workflows.
 
@@ -51,7 +51,7 @@ This separation supports efficient data flows while preserving lineage and repro
   
 - **Open-Source Only**: All core components are freely available and widely used in production environments. This ensures transparency, extensibility, and long-term viability.
 
-- **Version Control**: Git is used to track all scripts, configuration files, and custom assets. The local repository is restricted to the `~/scr` directory to streamline backups and maintain clean system boundaries.
+- **Version Control**: Git is used to track all Python code, shell scripts, configuration files, and custom assets. The local repository is restricted to the `~/scr` directory to streamline backups and maintain clean system boundaries.
 
 ## Use Cases
 
