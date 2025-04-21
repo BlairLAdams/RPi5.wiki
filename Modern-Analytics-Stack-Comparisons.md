@@ -12,7 +12,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🗂️ Storage & Data Layers
+### Storage & Data Layers
 
 | Category               | On-Prem / Open Source        | AWS                      | GCP                         | Azure                          |
 |------------------------|------------------------------|---------------------------|------------------------------|-------------------------------|
@@ -24,7 +24,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🔄 Ingestion & Data Movement
+### Ingestion & Data Movement
 
 | Category                  | On-Prem / Open Source      | AWS                        | GCP                           | Azure                          |
 |---------------------------|----------------------------|-----------------------------|--------------------------------|-------------------------------|
@@ -34,7 +34,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### ⚙️ Orchestration & Transformation
+### Orchestration & Transformation
 
 | Category                       | On-Prem / Open Source      | AWS                          | GCP                           | Azure                           |
 |--------------------------------|-----------------------------|-------------------------------|--------------------------------|----------------------------------|
@@ -43,7 +43,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🔐 Metadata, Lineage & Governance
+### Metadata, Lineage & Governance
 
 | Category             | On-Prem / Open Source        | AWS                          | GCP                      | Azure                        |
 |----------------------|------------------------------|-------------------------------|---------------------------|------------------------------|
@@ -54,7 +54,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 📊 Visualization & BI
+### Visualization & BI
 
 | Category             | On-Prem / Open Source        | AWS               | GCP                    | Azure        |
 |----------------------|------------------------------|--------------------|------------------------|--------------|
@@ -62,7 +62,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🧠 ML & AI Integration
+### ML & AI Integration
 
 | Category             | On-Prem / Open Source        | AWS                    | GCP                      | Azure              |
 |----------------------|------------------------------|-------------------------|---------------------------|---------------------|
@@ -70,7 +70,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🧭 Observability & Data Quality
+### Observability & Data Quality
 
 | Category                  | Example Tools                                         |
 |---------------------------|-------------------------------------------------------|
@@ -81,7 +81,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 🎯 Common Use Case Mappings
+### Common Use Case Mappings
 
 | Use Case                              | Example Stack                                             |
 |---------------------------------------|------------------------------------------------------------|
@@ -93,7 +93,7 @@ Each layer highlights tools for **data ingestion, processing, storage, transform
 
 ---
 
-### 📚 References
+### References
 
 - [https://www.getdbt.com](https://www.getdbt.com) – dbt transformation framework  
 - [https://openmetadata.io](https://openmetadata.io) – Open-source metadata and governance  
