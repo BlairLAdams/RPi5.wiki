@@ -1,13 +1,13 @@
-# Phase 1: Install PostgreSQL on Raspberry Pi OS Lite
+# Phase 1: Install PostgreSQL on Raspberry Pi OS Lite (Local Access Only)
 
-This guide covers installing PostgreSQL on a headless Raspberry Pi, preparing for future public access via NGINX and router port forwarding. Initial setup is localhost-only, securing the database internally while allowing later external exposure.
+This guide covers installing and verifying PostgreSQL on a headless Raspberry Pi, configured to listen only on localhost for internal use. Public exposure via NGINX and router port forwarding is deferred to a later phase.
 
 ## Install PostgreSQL
 
 <details>
 <summary>Expand Installation Steps</summary>
 
-Update and install PostgreSQL:
+Update package lists and install PostgreSQL:
 
 ```bash
 sudo apt update
@@ -22,7 +22,7 @@ sudo systemctl status postgresql
 
 You should see `Active: active (exited)` or `running`.
 
-Start and enable PostgreSQL if not already active:
+If needed, start and enable PostgreSQL:
 
 ```bash
 sudo systemctl enable postgresql
@@ -31,10 +31,10 @@ sudo systemctl start postgresql
 
 </details>
 
-## Verify Local Connection
+## Verify Local PostgreSQL Access
 
 <details>
-<summary>Expand Local Connection Test</summary>
+<summary>Expand Local Access Test</summary>
 
 Switch to the `postgres` system user:
 
@@ -42,22 +42,20 @@ Switch to the `postgres` system user:
 sudo -i -u postgres
 ```
 
-Access PostgreSQL prompt:
+Launch the PostgreSQL prompt:
 
 ```bash
 psql
 ```
 
-At the `postgres=#` prompt, test simple commands:
+At the `postgres=#` prompt, test basic commands:
 
 ```sql
-\l
-\q
+\l    -- List databases
+\q    -- Quit psql
 ```
 
-Exit the `postgres` shell.
-
-Return to your normal user:
+Exit back to your normal user:
 
 ```bash
 exit
@@ -65,12 +63,12 @@ exit
 
 </details>
 
-## Configure PostgreSQL for Future External Access
+## Configure PostgreSQL to Listen Only on Localhost
 
 <details>
-<summary>Expand Configuration Prep</summary>
+<summary>Expand PostgreSQL Configuration</summary>
 
-Edit PostgreSQL configuration:
+Edit the PostgreSQL configuration file:
 
 ```bash
 sudo vi /etc/postgresql/*/main/postgresql.conf
@@ -82,13 +80,13 @@ Find the line:
 #listen_addresses = 'localhost'
 ```
 
-Change it to:
+Uncomment it and ensure it reads:
 
 ```text
 listen_addresses = 'localhost'
 ```
 
-(For now, restrict listening to `localhost` only. Later for NGINX proxying, we can change it to `*` if needed.)
+This ensures PostgreSQL only listens on the Pi's local interface.
 
 Edit the host-based authentication file:
 
@@ -96,16 +94,14 @@ Edit the host-based authentication file:
 sudo vi /etc/postgresql/*/main/pg_hba.conf
 ```
 
-Ensure local connections use peer authentication for now:
+Confirm that local connections use peer authentication:
 
 ```text
 # "local" is for Unix domain socket connections only
 local   all             all                                     peer
 ```
 
-Save and exit.
-
-Restart PostgreSQL to apply changes:
+Restart PostgreSQL to apply configuration changes:
 
 ```bash
 sudo systemctl restart postgresql
@@ -113,67 +109,19 @@ sudo systemctl restart postgresql
 
 </details>
 
-## Prepare NGINX Reverse Proxy Configuration (Placeholder Only)
+## Defer Public Access Preparation
 
 <details>
-<summary>Expand NGINX Preparation</summary>
+<summary>Expand Deferred Actions</summary>
 
-Install NGINX if not already installed:
+The following tasks are intentionally deferred to later phases after the core stack is fully installed and tested:
 
-```bash
-sudo apt install -y nginx
-```
+- NGINX reverse proxy setup
+- SSL/TLS termination
+- Public port forwarding through router
+- External authentication hardening
 
-Create a placeholder reverse proxy config:
-
-```bash
-sudo vi /etc/nginx/sites-available/postgres-proxy
-```
-
-Template contents (do not enable yet):
-
-```nginx
-server {
-    listen 443 ssl;
-    server_name your-domain.com;
-
-    ssl_certificate /etc/ssl/certs/your-cert.pem;
-    ssl_certificate_key /etc/ssl/private/your-key.pem;
-
-    location /db/ {
-        proxy_pass http://localhost:5432/;
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
-
-Create a symbolic link if you plan to enable it later:
-
-```bash
-sudo ln -s /etc/nginx/sites-available/postgres-proxy /etc/nginx/sites-enabled/
-```
-
-Reload NGINX:
-
-```bash
-sudo systemctl reload nginx
-```
-
-**Note:** We will not actually expose the PostgreSQL proxy publicly yet. This is just placeholder preparation.
-
-</details>
-
-## Router Port Forwarding (Later Step)
-
-<details>
-<summary>Expand Router Notes</summary>
-
-Later when ready:
-
-- Forward external port (e.g., 443) on your Eero router to your Raspberry Pi's IP.
-- Never forward raw PostgreSQL port 5432 directly to the public internet.
-- Always use SSL-protected NGINX proxy access when exposing public traffic.
+PostgreSQL will remain accessible only from localhost until these actions are revisited.
 
 </details>
 
@@ -182,11 +130,10 @@ Later when ready:
 <details>
 <summary>Expand Phase 1 Checklist</summary>
 
-- [x] Installed PostgreSQL server
-- [x] Confirmed local psql access
-- [x] Configured PostgreSQL to listen only on localhost
-- [x] Installed NGINX
-- [x] Created a placeholder NGINX reverse proxy config
-- [x] Deferred router port forwarding until stack is hardened
+- [x] Installed PostgreSQL server locally
+- [x] Verified `psql` local access
+- [x] Configured `listen_addresses = 'localhost'`
+- [x] Set local authentication method to peer
+- [x] Deferred public exposure setup
 
 </details>
