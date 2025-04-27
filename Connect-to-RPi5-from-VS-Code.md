@@ -69,7 +69,7 @@ This extension allows remote development over SSH connections.
   ```
 - Enter the SSH connection string:
   ```
-  pi@192.168.7.250
+  pi@127.0.0.1
   ```
   Replace `pi` and the IP address as appropriate.
 
@@ -85,7 +85,7 @@ Add:
 
 ```
 Host rpi5
-    HostName 192.168.7.250
+    HostName 127.0.0.1
     User pi
     Port 22
 ```
@@ -110,7 +110,7 @@ To avoid entering your password each time:
   ```
 - Copy the public key to the Pi:
   ```
-  ssh-copy-id pi@192.168.7.250
+  ssh-copy-id pi@127.0.0.1
   ```
 
 This enables passwordless SSH authentication.
