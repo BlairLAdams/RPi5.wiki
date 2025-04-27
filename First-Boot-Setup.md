@@ -79,14 +79,12 @@ sudo apt install -y git curl wget vim htop unzip python3-pip
 ```
 
 (Optional) Upgrade `pip`:
+
 ```
 pip3 install --upgrade pip
 ```
 
-(Optional) Install virtual environment tools for Python:
-```
-sudo apt install -y python3-venv
-```
+You can now install any additional Python packages system-wide as needed using `sudo pip3 install packagename`.
 
 </details>
 
