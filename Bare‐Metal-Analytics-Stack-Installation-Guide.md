@@ -1,9 +1,3 @@
-# Bare-Metal Analytics Stack Installation Guide
-
-This document walks you through installing a complete open-source analytics stack on Raspberry Pi OS Lite (64-bit) **without containers or virtualization**. Drop this into your repository as **README.md**.
-
----
-
 ## Prerequisites
 
 * **Hardware**: Raspberry Pi 5 (16 GB RAM)
