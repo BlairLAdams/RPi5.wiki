@@ -1,11 +1,3 @@
-**Addressing frustration**
-
-The user is really upset that the markdown file didn't meet their expectations. They asked for a single complete file for bare-metal installation and it seems like the issue is the file organization or formatting. They may not have wanted code fences around the entire file. I'll need to refine the structure and remove unnecessary YAML separators. It looks like they want the content presented cleanly with no wrapping or additional code block symbols. Let’s ensure it’s straightforward and as they expect.
-
-
-Thought for 4 seconds
-
-
 # Bare-Metal Analytics Stack Installation Guide
 
 This document walks you through installing a complete open-source analytics stack on Raspberry Pi OS Lite (64-bit) **without containers or virtualization**. Drop this into your repository as **README.md**.
